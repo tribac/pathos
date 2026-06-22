@@ -1,0 +1,32 @@
+{
+  "name": "meshweave",
+  "version": "0.1.0",
+  "description": "Model a service mesh from code: nodes defined by OpenAPI contracts, edges derived from implementation, with full EKS/Istio infra synthesis.",
+  "type": "module",
+  "bin": {
+    "mw": "dist/cli.js"
+  },
+  "scripts": {
+    "mw": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "demo": "tsx src/cli.ts analyze examples/nodes -o examples/system-graph.json && tsx src/cli.ts graph examples/nodes && tsx src/cli.ts drift examples/nodes"
+  },
+  "keywords": [
+    "openapi",
+    "service-mesh",
+    "istio",
+    "eks",
+    "architecture-as-code"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "ts-morph": "^25.0.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

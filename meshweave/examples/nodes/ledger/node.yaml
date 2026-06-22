@@ -1,0 +1,17 @@
+name: ledger
+runtime: node
+spec: openapi.yaml
+src: src
+infra:
+  platform: eks
+  cluster: prod-us-east-1
+  namespace: ledger
+  image: registry.example.com/ledger:1.4.0
+  port: 8080
+  scaling:
+    min: 3
+    max: 12
+    cpuTarget: 65
+  istio:
+    timeout: 1s
+    retries: 2

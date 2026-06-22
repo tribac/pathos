@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: ledger
+  version: 1.4.0
+paths:
+  /entries:
+    post:
+      operationId: postEntry
+      summary: Append a double-entry ledger record
+      responses:
+        "201":
+          description: created
+  /accounts/{id}/balance:
+    get:
+      operationId: getBalance
+      summary: Get the current balance for an account
+      responses:
+        "200":
+          description: ok

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+
+# generated demo output (regenerate with `npm run demo`)
+examples/system-graph.json
+examples/manifests/

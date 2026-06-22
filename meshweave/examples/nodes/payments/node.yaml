@@ -1,0 +1,21 @@
+name: payments
+runtime: node
+spec: openapi.yaml
+src: src
+infra:
+  platform: eks
+  cluster: prod-us-east-1
+  namespace: payments
+  image: registry.example.com/payments:2.1.0
+  port: 8080
+  replicas: 2
+  scaling:
+    min: 2
+    max: 10
+    cpuTarget: 70
+  istio:
+    gateway: public
+    hosts:
+      - payments.api.example.com
+    timeout: 2s
+    retries: 3

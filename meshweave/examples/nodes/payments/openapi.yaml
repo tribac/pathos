@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: payments
+  version: 2.1.0
+paths:
+  /payments:
+    post:
+      operationId: createPayment
+      summary: Create a payment
+      responses:
+        "201":
+          description: created
+  /payments/{id}:
+    get:
+      operationId: getPayment
+      summary: Fetch a payment by id
+      responses:
+        "200":
+          description: ok
